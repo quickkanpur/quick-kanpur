@@ -1,0 +1,9 @@
+{
+  "name": "Quick Kanpur",
+  "short_name": "Quick Kanpur",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f4f6f8",
+  "theme_color": "#101d32",
+  "description": "Your local store, at your door."
+}

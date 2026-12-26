@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101d32">
+<meta name="description" content="Quick Kanpur - your local store, at your door.">
+<link rel="manifest" href="manifest.webmanifest">
+<title>Quick Kanpur</title>
+<style>
+:root{--navy:#101d32;--lime:#b9f36b;--bg:#f4f6f8;--muted:#697586;--line:#e5e9ef}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Arial,Helvetica,sans-serif;color:#172033}
+header{background:var(--navy);color:white;padding:18px 16px 20px;border-radius:0 0 22px 22px}
+.top{display:flex;align-items:center;justify-content:space-between}.brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:20px;letter-spacing:.3px}
+.logo{width:38px;height:38px;border-radius:12px;background:var(--lime);color:var(--navy);display:grid;place-items:center;font-size:23px}
+.location{font-size:12px;color:#dce4ef;margin-top:14px}.location b{color:white;font-size:14px;display:block;margin-top:3px}
+.promise{margin-top:16px;background:#20324e;border:1px solid #3b506e;padding:12px;border-radius:14px;display:flex;align-items:center;gap:10px}
+.promise strong{color:var(--lime);font-size:14px}.promise span{font-size:12px;color:#e1e8f1}
+main{padding:16px;max-width:760px;margin:auto}.search{width:100%;border:1px solid var(--line);border-radius:13px;padding:14px 15px;font-size:15px;background:white;outline:none}
+h2{font-size:18px;margin:22px 0 12px}.categories{display:flex;gap:9px;overflow:auto;padding-bottom:4px}
+.cat{border:1px solid var(--line);background:white;border-radius:999px;padding:9px 13px;white-space:nowrap;font-size:12px;cursor:pointer}
+.cat.active{background:var(--navy);color:white;border-color:var(--navy)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.product{background:white;border:1px solid var(--line);border-radius:16px;padding:12px;min-width:0}
+.pic{height:94px;background:#f1f5e9;border-radius:12px;display:grid;place-items:center;font-size:43px}
+.product h3{font-size:14px;margin:10px 0 4px}.meta{font-size:11px;color:var(--muted)}.buy{display:flex;align-items:center;justify-content:space-between;margin-top:12px}
+.price{font-weight:800;font-size:15px}.add{background:var(--lime);color:var(--navy);border:0;border-radius:9px;padding:8px 13px;font-weight:800;cursor:pointer}
+.note{font-size:11px;color:var(--muted);line-height:1.45;margin:16px 2px}
+.cartbar{position:sticky;bottom:12px;background:var(--navy);color:white;border-radius:15px;padding:13px 15px;display:none;align-items:center;justify-content:space-between;box-shadow:0 8px 25px #101d3240;margin-top:16px}
+.cartbar button{background:var(--lime);border:0;border-radius:10px;padding:10px 14px;font-weight:800}
+footer{text-align:center;color:var(--muted);font-size:11px;padding:22px}
+.overlay{display:none;position:fixed;inset:0;background:#0008;align-items:flex-end;justify-content:center;z-index:5}
+.sheet{background:white;width:100%;max-width:600px;border-radius:22px 22px 0 0;padding:20px;max-height:85vh;overflow:auto}
+.sheet h2{margin-top:0}.close{float:right;border:0;background:#edf0f4;border-radius:50%;width:30px;height:30px;font-size:18px}
+.cartline{display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px solid var(--line);font-size:14px}
+.qty button{border:0;background:#edf3e5;border-radius:6px;padding:4px 9px;margin:0 4px}
+.field{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;margin:6px 0 12px;font-size:14px}
+.checkout{width:100%;padding:14px;background:var(--navy);color:white;border:0;border-radius:12px;font-weight:800;font-size:15px}
+@media(min-width:600px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}header{padding-left:max(16px,calc((100% - 728px)/2));padding-right:max(16px,calc((100% - 728px)/2))}}
+</style>
+</head>
+<body>
+<header>
+ <div class="top"><div class="brand"><div class="logo">🛒</div> QUICK KANPUR</div><div style="font-size:12px;color:#dce4ef">PILOT</div></div>
+ <div class="location">DELIVERING TO <b>📍 Kalyanpur, Kanpur</b></div>
+ <div class="promise"><div style="font-size:25px">⚡</div><div><strong>Fast local delivery</strong><br><span>Target 20–30 min in selected nearby areas*</span></div></div>
+</header>
+<main>
+ <input class="search" id="search" placeholder="Search milk, atta, snacks..." aria-label="Search products">
+ <h2>Shop by category</h2>
+ <div class="categories" id="categories">
+  <button class="cat active" data-cat="All">All</button><button class="cat" data-cat="Grocery">Grocery</button><button class="cat" data-cat="Dairy">Dairy</button><button class="cat" data-cat="Snacks">Snacks</button><button class="cat" data-cat="Drinks">Drinks</button><button class="cat" data-cat="Personal care">Personal care</button>
+ </div>
+ <h2>Popular near you</h2>
+ <div class="grid" id="products"></div>
+ <div class="note">*Demo prototype: product availability, prices, delivery time and checkout are illustrative. No real order or payment is placed. Actual ordering should go live only after shop, delivery and required legal arrangements are ready.</div>
+ <div class="cartbar" id="cartbar"><div><b id="cartcount">0 items</b><br><small id="carttotal">₹0</small></div><button onclick="openCart()">View cart →</button></div>
+</main>
+<footer>QUICK KANPUR · Your Local Store, At Your Door.</footer>
+<div class="overlay" id="overlay" onclick="if(event.target===this)closeCart()">
+ <div class="sheet"><button class="close" onclick="closeCart()">×</button><h2>Your cart</h2><div id="cartitems"></div>
+ <div class="cartline"><b>Subtotal</b><b id="subtotal">₹0</b></div>
+ <p style="font-size:12px;color:#697586">Delivery fee and final availability will be confirmed before a real order.</p>
+ <h2>Delivery details (demo)</h2>
+ <input class="field" id="customer" placeholder="Your name">
+ <input class="field" id="phone" placeholder="Mobile number" inputmode="numeric">
+ <textarea class="field" id="address" placeholder="House number, street, Kalyanpur" rows="2"></textarea>
+ <button class="checkout" onclick="demoCheckout()">Continue (demo only)</button>
+ <p id="checkoutmsg" style="font-size:12px;color:#697586"></p>
+ </div>
+</div>
+<script>
+const items=[
+ {id:1,n:"Aashirvaad Atta",d:"5 kg · Grocery",p:265,e:"🌾",c:"Grocery"},
+ {id:2,n:"Toned Milk",d:"1 litre · Dairy",p:60,e:"🥛",c:"Dairy"},
+ {id:3,n:"Amul Butter",d:"100 g · Dairy",p:60,e:"🧈",c:"Dairy"},
+ {id:4,n:"Parle-G Biscuits",d:"Large pack · Snacks",p:20,e:"🍪",c:"Snacks"},
+ {id:5,n:"Potato Chips",d:"Classic salted · Snacks",p:20,e:"🥔",c:"Snacks"},
+ {id:6,n:"Cola",d:"750 ml · Drinks",p:40,e:"🥤",c:"Drinks"},
+ {id:7,n:"Toothpaste",d:"100 g · Personal care",p:95,e:"🪥",c:"Personal care"},
+ {id:8,n:"Toor Dal",d:"1 kg · Grocery",p:155,e:"🫘",c:"Grocery"}
+];
+let cart={},active="All";
+const rupee=n=>"₹"+n;
+function render(){
+ const q=document.getElementById("search").value.toLowerCase();
+ const filtered=items.filter(x=>(active==="All"||x.c===active)&&(x.n+" "+x.c).toLowerCase().includes(q));
+ document.getElementById("products").innerHTML=filtered.map(x=>`<article class="product"><div class="pic">${x.e}</div><h3>${x.n}</h3><div class="meta">${x.d}</div><div class="buy"><span class="price">${rupee(x.p)}</span><button class="add" onclick="add(${x.id})">${cart[x.id]?"+"+cart[x.id]+" · Add":"ADD +"}</button></div></article>`).join("")||"<p>No matching products.</p>";
+ updateCart();
+}
+function add(id){cart[id]=(cart[id]||0)+1;render()}
+function change(id,delta){cart[id]=(cart[id]||0)+delta;if(cart[id]<=0)delete cart[id];render();openCart()}
+function total(){return items.reduce((s,x)=>s+x.p*(cart[x.id]||0),0)}
+function count(){return Object.values(cart).reduce((a,b)=>a+b,0)}
+function updateCart(){let n=count(),t=total();document.getElementById("cartbar").style.display=n?"flex":"none";document.getElementById("cartcount").textContent=n+" item"+(n===1?"":"s");document.getElementById("carttotal").textContent=rupee(t);document.getElementById("subtotal").textContent=rupee(t)}
+function openCart(){document.getElementById("overlay").style.display="flex";document.getElementById("cartitems").innerHTML=items.filter(x=>cart[x.id]).map(x=>`<div class="cartline"><span>${x.n}<br><small>${rupee(x.p)} each</small></span><span class="qty"><button onclick="change(${x.id},-1)">−</button>${cart[x.id]}<button onclick="change(${x.id},1)">+</button></span></div>`).join("")||"Your cart is empty."}
+function closeCart(){document.getElementById("overlay").style.display="none"}
+function demoCheckout(){const n=document.getElementById("customer").value.trim(),p=document.getElementById("phone").value.trim(),a=document.getElementById("address").value.trim();const m=document.getElementById("checkoutmsg");if(!count()){m.textContent="Please add products first.";return}if(!n||p.length<10||!a){m.textContent="Please enter name, a valid mobile number and address.";return}m.textContent="Demo successful! This prototype does not send a real order. Connect a backend and onboard shops before accepting customers."}
+document.getElementById("search").addEventListener("input",render);
+document.getElementById("categories").addEventListener("click",e=>{if(e.target.matches("button[data-cat]")){active=e.target.dataset.cat;document.querySelectorAll(".cat").forEach(b=>b.classList.toggle("active",b===e.target));render()}});
+render();
+if("serviceWorker" in navigator && location.protocol.startsWith("http"))navigator.serviceWorker.register("./sw.js").catch(()=>{});
+</script>
+</body></html>
