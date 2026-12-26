@@ -1,9 +1,25 @@
+
 {
   "name": "Quick Kanpur",
   "short_name": "Quick Kanpur",
-  "start_url": "./index.html",
+  "start_url": "./",
+  "scope": "./",
   "display": "standalone",
   "background_color": "#f4f6f8",
   "theme_color": "#101d32",
-  "description": "Your local store, at your door."
+  "description": "Your local store, at your door.",
+  "icons": [
+    {
+      "src": "./quick-kanpur-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./quick-kanpur-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
 }
